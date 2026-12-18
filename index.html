@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>My Beautiful Portfolio</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --primary: #172554;
+        --secondary: #2563eb;
+        --accent: #38bdf8;
+        --background: #f4f6fa;
+        --card: white;
+        --text: #333;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--background);
+        color: var(--text);
+        line-height: 1.7;
+        overflow-x: hidden;
+        transition: 0.4s;
+      }
+
+      body.dark {
+        --background: #101827;
+        --card: #1e293b;
+        --text: #f1f5f9;
+      }
+
+      /* Butterfly animation */
+
+      .butterfly {
+        position: fixed;
+        z-index: 999;
+        font-size: 30px;
+        pointer-events: none;
+        animation: fly 12s linear infinite;
+      }
+
+      .butterfly.one {
+        top: 20%;
+        animation-delay: 0s;
+      }
+
+      .butterfly.two {
+        top: 65%;
+        animation-delay: 5s;
+        font-size: 24px;
+      }
+
+      @keyframes fly {
+        0% {
+          left: -10%;
+          transform: translateY(0) rotate(0deg);
+        }
+
+        25% {
+          transform: translateY(-70px) rotate(15deg);
+        }
+
+        50% {
+          transform: translateY(40px) rotate(-15deg);
+        }
+
+        75% {
+          transform: translateY(-50px) rotate(15deg);
+        }
+
+        100% {
+          left: 110%;
+          transform: translateY(0) rotate(0deg);
+        }
+      }
+
+      /* Floating flowers */
+
+      .flower {
+        position: fixed;
+        bottom: -50px;
+        font-size: 25px;
+        pointer-events: none;
+        z-index: 1;
+        animation: floatFlower 10s linear infinite;
+      }
+
+      @keyframes floatFlower {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+
+        20% {
+          opacity: 1;
+        }
+
+        100% {
+          transform: translateY(-110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Header */
+
+      header {
+        background: var(--primary);
+        color: white;
+        padding: 18px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      header h2 {
+        color: var(--accent);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: var(--accent);
+      }
+
+      .menu-btn {
+        display: none;
+        font-size: 25px;
+        cursor: pointer;
+        color: white;
+        background: none;
+        border: none;
+      }
+
+      .theme-btn {
+        background: var(--accent);
+        border: none;
+        padding: 9px 14px;
+        border-radius: 20px;
+        cursor: pointer;
+      }
+
+      /* Home */
+
+      .home {
+        min-height: 90vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(135deg, #172554, #2563eb);
+        color: white;
+        padding: 40px 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .home h1 {
+        font-size: 48px;
+        margin-bottom: 15px;
+        animation: slideDown 1.2s ease;
+      }
+
+      .home h1 span {
+        color: #38bdf8;
+      }
+
+      .home p {
+        font-size: 20px;
+        margin-bottom: 20px;
+      }
+
+      .typing {
+        color: #bae6fd;
+        font-weight: bold;
+      }
+
+      .btn {
+        display: inline-block;
+        background: #38bdf8;
+        color: #172554;
+        padding: 12px 25px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: white;
+        transform: scale(1.08);
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-40px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Sections */
+
+      section {
+        padding: 70px 10%;
+        position: relative;
+        z-index: 2;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 32px;
+        color: var(--accent);
+        margin-bottom: 35px;
+      }
+
+      .about {
+        text-align: center;
+      }
+
+      .about p {
+        max-width: 750px;
+        margin: auto;
+        font-size: 17px;
+      }
+
+      /* Reveal animation */
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: 1s;
+      }
+
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Skills */
+
+      .skills-container,
+      .projects-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 25px;
+      }
+
+      .skill,
+      .project {
+        background: var(--card);
+        color: var(--text);
+        padding: 25px;
+        width: 230px;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px #0002;
+        transition: 0.4s;
+      }
+
+      .skill:hover,
+      .project:hover {
+        transform: translateY(-12px) scale(1.04);
+        box-shadow: 0 10px 25px #38bdf855;
+      }
+
+      .skill h3,
+      .project h3 {
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      .skill-icon {
+        font-size: 35px;
+        margin-bottom: 10px;
+      }
+
+      /* Education */
+
+      .education-box {
+        background: var(--card);
+        color: var(--text);
+        padding: 30px;
+        border-left: 5px solid var(--accent);
+        max-width: 650px;
+        margin: auto;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px #0002;
+      }
+
+      /* Interests */
+
+      .interests {
+        text-align: center;
+        background: #e0f2fe;
+        color: #172554;
+      }
+
+      body.dark .interests {
+        background: #1e3a5f;
+        color: white;
+      }
+
+      .interests p {
+        display: inline-block;
+        background: white;
+        color: #172554;
+        padding: 12px 20px;
+        border-radius: 25px;
+        margin: 10px;
+        transition: 0.3s;
+      }
+
+      .interests p:hover {
+        transform: rotate(-3deg) scale(1.1);
+      }
+
+      /* Contact */
+
+      .contact {
+        text-align: center;
+      }
+
+      .contact p {
+        margin: 12px;
+      }
+
+      /* Footer */
+
+      footer {
+        background: var(--primary);
+        color: white;
+        text-align: center;
+        padding: 25px;
+      }
+
+      /* Back to top */
+
+      .top-btn {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: var(--accent);
+        color: #172554;
+        border: none;
+        padding: 13px 17px;
+        border-radius: 50%;
+        font-size: 20px;
+        cursor: pointer;
+        display: none;
+        z-index: 1000;
+      }
+
+      .top-btn.show {
+        display: block;
+      }
+
+      /* Responsive */
+
+      @media (max-width: 768px) {
+        header {
+          padding: 15px 5%;
+        }
+
+        .menu-btn {
+          display: block;
+        }
+
+        nav {
+          display: none;
+          position: absolute;
+          top: 65px;
+          left: 0;
+          width: 100%;
+          background: var(--primary);
+          padding: 20px;
+          flex-direction: column;
+        }
+
+        nav.active {
+          display: flex;
+        }
+
+        .home h1 {
+          font-size: 32px;
+        }
+
+        section {
+          padding: 50px 6%;
+        }
+
+        .skill,
+        .project {
+          width: 100%;
+        }
+      }
+
+      /* Accessibility */
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Butterflies -->
+
+    <div class="butterfly one">🦋</div>
+    <div class="butterfly two">🦋</div>
+
+    <!-- Navigation -->
+
+    <header>
+      <h2>🌸 My Portfolio</h2>
+
+      <button
+        class="menu-btn"
+        onclick="toggleMenu()"
+        aria-label="Toggle navigation"
+      >
+        ☰
+      </button>
+
+      <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#skills" onclick="closeMenu()">Skills</a>
+        <a href="#education" onclick="closeMenu()">Education</a>
+        <a href="#projects" onclick="closeMenu()">Projects</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+
+        <button class="theme-btn" onclick="toggleTheme()">🌙 Theme</button>
+      </nav>
+    </header>
+
+    <!-- Home -->
+
+    <section class="home" id="home">
+      <div>
+        <h1>Hello, I'm <span>Your Name</span> 🌷</h1>
+
+        <p>
+          I'm an aspiring
+          <span class="typing" id="typing"></span>
+        </p>
+
+        <p>Welcome to my little creative world! 🦋</p>
+
+        <a href="#about" class="btn"> Explore My Portfolio ✨ </a>
+      </div>
+    </section>
+
+    <!-- About -->
+
+    <section class="about reveal" id="about">
+      <h2 class="section-title">🌸 About Me 🌸</h2>
+
+      <p>
+        Hello! I am an aspiring software developer with an interest in
+        programming and web development. I enjoy learning Java programming and
+        solving coding problems using arrays, loops, conditions and algorithms.
+        I am also learning HTML and CSS to create beautiful, attractive and
+        user-friendly websites. My goal is to improve my technical skills and
+        become a successful software developer. Keep learning, keep growing! 🌷
+      </p>
+    </section>
+
+    <!-- Skills -->
+
+    <section id="skills" class="reveal">
+      <h2 class="section-title">💻 My Skills</h2>
+
+      <div class="skills-container">
+        <div class="skill">
+          <div class="skill-icon">☕</div>
+          <h3>Java</h3>
+          <p>Programming and problem-solving practice.</p>
+        </div>
+
+        <div class="skill">
+          <div class="skill-icon">🌐</div>
+          <h3>HTML</h3>
+          <p>Creating website structures.</p>
+        </div>
+
+        <div class="skill">
+          <div class="skill-icon">🎨</div>
+          <h3>CSS</h3>
+          <p>Designing beautiful web pages.</p>
+        </div>
+
+        <div class="skill">
+          <div class="skill-icon">🧠</div>
+          <h3>Problem Solving</h3>
+          <p>Logical thinking and coding challenges.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+
+    <section id="education" class="reveal">
+      <h2 class="section-title">🎓 Education</h2>
+
+      <div class="education-box">
+        <h3>My Educational Details 🌷</h3>
+
+        <p><b>Degree:</b> Add your degree</p>
+        <p><b>College:</b> Add your college name</p>
+        <p><b>Department:</b> Add your department</p>
+        <p><b>Year:</b> Add your current year</p>
+      </div>
+    </section>
+
+    <!-- Projects -->
+
+    <section id="projects" class="reveal">
+      <h2 class="section-title">🚀 My Projects</h2>
+
+      <div class="projects-container">
+        <div class="project">
+          <h3>☕ Java Programming</h3>
+          <p>
+            Practicing Java programs involving arrays, loops, mathematical
+            operations and algorithms.
+          </p>
+        </div>
+
+        <div class="project">
+          <h3>🌐 HTML Webpage</h3>
+          <p>
+            Learning HTML elements, forms, tables, lists, links and semantic
+            tags.
+          </p>
+        </div>
+
+        <div class="project">
+          <h3>🌸 Personal Portfolio</h3>
+          <p>Creating a personal portfolio using HTML, CSS and JavaScript.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interests -->
+
+    <section class="interests reveal">
+      <h2 class="section-title">🌷 My Interests 🌷</h2>
+
+      <p>Java Programming ☕</p>
+      <p>Web Development 💻</p>
+      <p>Coding Challenges 🧠</p>
+      <p>New Technologies 🚀</p>
+      <p>Creative Designing 🎨</p>
+    </section>
+
+    <!-- Contact -->
+
+    <section class="contact reveal" id="contact">
+      <h2 class="section-title">💌 Contact Me</h2>
+
+      <p><b>Email:</b> your-email@example.com</p>
+      <p><b>Phone:</b> Add your phone number</p>
+      <p><b>Location:</b> Add your city</p>
+
+      <br />
+
+      <a href="mailto:your-email@example.com" class="btn">
+        Send Me an Email 💌
+      </a>
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+      <p>🌸 © 2026 My Personal Portfolio 🌸</p>
+
+      <p>Designed with HTML, CSS and JavaScript 🦋</p>
+
+      <p>Dream Big | Keep Learning | Keep Growing ✨</p>
+    </footer>
+
+    <!-- Back to top -->
+
+    <button
+      class="top-btn"
+      id="topBtn"
+      onclick="goTop()"
+      aria-label="Back to top"
+    >
+      ↑
+    </button>
+
+    <script>
+      // Typing animation
+
+      const words = [
+        "Software Developer 💻",
+        "Java Programmer ☕",
+        "Web Developer 🌐",
+        "Creative Learner 🌸",
+      ];
+
+      let wordIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+
+      function typeEffect() {
+        const current = words[wordIndex];
+
+        document.getElementById("typing").textContent = current.substring(
+          0,
+          charIndex,
+        );
+
+        if (!deleting) {
+          charIndex++;
+
+          if (charIndex > current.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1000);
+            return;
+          }
+        } else {
+          charIndex--;
+
+          if (charIndex < 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            charIndex = 0;
+          }
+        }
+
+        setTimeout(typeEffect, deleting ? 50 : 100);
+      }
+
+      typeEffect();
+
+      // Dark and light mode
+
+      function toggleTheme() {
+        document.body.classList.toggle("dark");
+
+        const isDark = document.body.classList.contains("dark");
+
+        document.querySelector(".theme-btn").textContent = isDark
+          ? "☀️ Theme"
+          : "🌙 Theme";
+      }
+
+      // Mobile navigation
+
+      function toggleMenu() {
+        document.getElementById("navbar").classList.toggle("active");
+      }
+
+      function closeMenu() {
+        document.getElementById("navbar").classList.remove("active");
+      }
+
+      // Scroll reveal animation
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      document.querySelectorAll(".reveal").forEach((element) => {
+        observer.observe(element);
+      });
+
+      // Back to top button
+
+      const topBtn = document.getElementById("topBtn");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+          topBtn.classList.add("show");
+        } else {
+          topBtn.classList.remove("show");
+        }
+      });
+
+      function goTop() {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+
+      // Floating flowers
+
+      const flowers = ["🌸", "🌺", "🌼", "🌷", "🌻"];
+
+      function createFlower() {
+        const flower = document.createElement("div");
+
+        flower.className = "flower";
+
+        flower.textContent =
+          flowers[Math.floor(Math.random() * flowers.length)];
+
+        flower.style.left = Math.random() * 100 + "vw";
+
+        flower.style.animationDuration = 7 + Math.random() * 6 + "s";
+
+        flower.style.fontSize = 18 + Math.random() * 18 + "px";
+
+        document.body.appendChild(flower);
+
+        setTimeout(() => {
+          flower.remove();
+        }, 14000);
+      }
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setInterval(createFlower, 1200);
+      }
+    </script>
+  </body>
+</html>
